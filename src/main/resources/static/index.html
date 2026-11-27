@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Encuestas universitarias</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">E</span><div><strong>Encuestas universitarias</strong><small>Gestión centralizada</small></div></div>
+    <button class="button button-light" id="newButton">+ Nueva encuesta</button>
+  </header>
+
+  <main class="container">
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="respuestas">Respuestas</button>
+      <button class="tab" data-tab="resultados">Resultados</button>
+
+    </nav>
+
+    <section id="panel-respuestas" class="tab-panel">
+      <section class="hero">
+        <div><p class="eyebrow">Panel administrativo</p><h1>Encuestas registradas</h1><p class="muted">Consulta y administra la información de las cinco instituciones.</p></div>
+        <div class="stat"><span id="totalCount">0</span><small>registros</small></div>
+      </section>
+      <section class="toolbar card">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar por colegio, cantón, sexo o número..."></label>
+        <button class="button button-outline" id="refreshButton">Actualizar</button>
+      </section>
+      <div id="message" class="message hidden"></div>
+      <section class="card table-card"><div class="table-note">Vista completa de respuestas. Desplázate horizontalmente para revisar la información.</div><div class="table-wrap"><table><thead id="surveyHead"></thead><tbody id="surveyRows"><tr><td class="empty">Cargando encuestas...</td></tr></tbody></table></div></section>
+    </section>
+
+    <section id="panel-resultados" class="tab-panel hidden">
+      <section class="hero">
+        <div><p class="eyebrow">Análisis de respuestas</p><h1>Resultados por pregunta</h1><p class="muted">Porcentajes calculados desde SQL Server.</p></div>
+        <div class="stat"><span id="resultCount">0</span><small>encuestas</small></div>
+      </section>
+      <section class="question-tabs card" id="questionTabs"></section>
+      <section class="results-grid"><article class="card chart-card"><h2 id="chartTitle">Seleccione una pregunta</h2><canvas id="resultChart"></canvas></article><article class="card stats-card"><h2>Detalle</h2><div id="resultTable"></div></article></section>
+    </section>
+
+  </main>
+
+  <div class="modal hidden" id="modal"><div class="modal-panel"><div class="modal-header"><div><p class="eyebrow">Registro</p><h2 id="modalTitle">Nueva encuesta</h2></div><button class="close" id="closeButton">×</button></div><form id="surveyForm"><div id="formFields" class="form-grid"></div><div class="form-actions"><button type="button" class="button button-outline" id="cancelButton">Cancelar</button><button type="submit" class="button">Guardar encuesta</button></div></form></div></div>
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

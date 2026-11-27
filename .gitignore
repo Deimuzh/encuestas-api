@@ -1,0 +1,25 @@
+# Maven build output
+target/
+
+# Local data and exports (may contain personal information)
+*.xlsx
+*.xls
+Encuestas_aplicacion_universitaria.sql
+
+# Local/editor files
+~$*
+.idea/
+*.iml
+.vscode/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# Java/OS files
+*.log
+hs_err_pid*
+Thumbs.db
+Desktop.ini
