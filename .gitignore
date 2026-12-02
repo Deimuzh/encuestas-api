@@ -5,6 +5,7 @@ target/
 *.xlsx
 *.xls
 Encuestas_aplicacion_universitaria.sql
+actualizar_azure_*.sql
 
 # Local/editor files
 ~$*
